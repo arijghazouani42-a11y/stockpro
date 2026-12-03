@@ -1,0 +1,70 @@
+﻿{% extends "base.html" %}
+{% block title %}Devoirs à faire · SchoolPro{% endblock %}
+{% block content %}
+<div class="page-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem;">
+  <div>
+    <h1>Devoirs à faire (Homework)</h1>
+    <p class="muted">Consignes, dates limites de remise et corrigés par classe</p>
+  </div>
+  {% if g.user.role in ('admin', 'enseignant') %}
+  <a class="btn btn-primary" href="{{ url_for('devoirs.nouveau') }}">+ Publier un devoir</a>
+  {% endif %}
+</div>
+
+<form method="get" class="card" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem;padding:1rem;">
+  <select name="classe">
+    <option value="">Toutes les classes</option>
+    {% for c in classes %}
+    <option value="{{ c.id }}" {{ 'selected' if classe == c.id|string }}>{{ c.nom }}</option>
+    {% endfor %}
+  </select>
+  <select name="matiere">
+    <option value="">Toutes les matières</option>
+    {% for m in matieres %}
+    <option value="{{ m.id }}" {{ 'selected' if matiere == m.id|string }}>{{ m.nom }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">Filtrer</button>
+</form>
+
+{% if page.rows %}
+<div style="display:grid;gap:1rem;">
+  {% for d in page.rows %}
+  <div class="card" style="padding:1.2rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <span class="badge">{{ d.classe_nom }}</span>
+        <span class="badge">{{ d.matiere_nom }}</span>
+        <strong style="font-size:1.1rem;margin-left:.4rem;">{{ d.titre }}</strong>
+        <p class="muted" style="margin:.3rem 0;">Date limite : <strong>{{ d.date_limite|datefr }}</strong>
+          {% if d.date_limite < today %}(Échéance passée){% elif d.date_limite == today %}(Aujourd'hui !){% endif %}
+          {% if d.auteur_nom %} · Par {{ d.auteur_nom }}{% endif %}
+        </p>
+      </div>
+      {% if g.user.role in ('admin', 'enseignant') %}
+      <div style="display:flex;gap:.5rem;">
+        <a class="btn" href="{{ url_for('devoirs.modifier', devoir_id=d.id) }}">Modifier</a>
+        <form method="post" action="{{ url_for('devoirs.supprimer', devoir_id=d.id) }}" onsubmit="return confirm('Supprimer ce devoir ?');">
+          {{ csrf_field() }}
+          <button class="btn" type="submit">Supprimer</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+    <p style="margin-top:.8rem;white-space:pre-line;">{{ d.consigne }}</p>
+    {% if d.corrige %}
+    <details style="margin-top:.8rem;">
+      <summary style="cursor:pointer;font-weight:600;">Voir le corrigé</summary>
+      <p style="margin-top:.5rem;white-space:pre-line;">{{ d.corrige }}</p>
+    </details>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card" style="padding:2rem;text-align:center;">
+  <p class="muted">Aucun devoir publié pour le moment.</p>
+</div>
+{% endif %}
+{% endblock %}
+

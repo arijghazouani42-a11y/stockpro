@@ -1,0 +1,48 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if d else 'Nouveau' }} devoir · SchoolPro{% endblock %}
+{% block content %}
+<div style="max-width:650px;margin:0 auto;">
+  <h1>{{ 'Modifier le devoir' if d else 'Publier un devoir' }}</h1>
+  <form method="post" class="card" style="padding:1.5rem;display:grid;gap:1rem;margin-top:1rem;">
+    {{ csrf_field() }}
+    <div>
+      <label>Classe *</label>
+      <select name="classe_id" required>
+        <option value="">-- Choisir une classe --</option>
+        {% for c in classes %}
+        <option value="{{ c.id }}" {{ 'selected' if d and d.classe_id == c.id }}>{{ c.nom }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Matière *</label>
+      <select name="matiere_id" required>
+        <option value="">-- Choisir une matière --</option>
+        {% for m in matieres %}
+        <option value="{{ m.id }}" {{ 'selected' if d and d.matiere_id == m.id }}>{{ m.nom }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Titre du devoir *</label>
+      <input type="text" name="titre" required value="{{ d.titre if d else '' }}" placeholder="Ex: Exercices fractions page 42">
+    </div>
+    <div>
+      <label>Date limite de remise *</label>
+      <input type="date" name="date_limite" required value="{{ d.date_limite if d else today }}">
+    </div>
+    <div>
+      <label>Consignes détaillées *</label>
+      <textarea name="consigne" rows="5" required placeholder="Détaillez le travail demandé aux élèves...">{{ d.consigne if d else '' }}</textarea>
+    </div>
+    <div>
+      <label>Corrigé (optionnel)</label>
+      <textarea name="corrige" rows="4" placeholder="Vous pouvez ajouter le corrigé maintenant ou après la date limite...">{{ d.corrige if d else '' }}</textarea>
+    </div>
+    <div style="display:flex;gap:.8rem;">
+      <button class="btn btn-primary" type="submit">Enregistrer</button>
+      <a class="btn" href="{{ url_for('devoirs.liste') }}">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

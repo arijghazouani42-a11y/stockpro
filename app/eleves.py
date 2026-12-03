@@ -1,4 +1,4 @@
-"""Élèves: CRUD, fiche, bulletin, import / export CSV."""
+﻿"""أ‰lأ¨ves: CRUD, fiche, bulletin, import / export CSV."""
 import csv
 import io
 import unicodedata
@@ -47,24 +47,24 @@ def liste():
 @login_required
 def export():
     if not est_pro():
-        flash("L'export CSV est réservé au plan Pro.", "error")
+        flash("L'export CSV est rأ©servأ© au plan Pro.", "error")
         return redirect(url_for("abonnement.index"))
     rows = get_db().query(CHAMPS + CORPS + " ORDER BY e.nom, e.prenom", (ecole(),))
     return csv_response("eleves.csv",
-                        ["Matricule", "Nom", "Prénom", "Date naissance", "Sexe", "Classe", "Parent",
-                         "Tél parent", "Email", "Adresse", "Statut"],
+                        ["Matricule", "Nom", "Prأ©nom", "Date naissance", "Sexe", "Classe", "Parent",
+                         "Tأ©l parent", "Email", "Adresse", "Statut"],
                         [[e["matricule"], e["nom"], e["prenom"], e["date_naissance"] or "", e["sexe"] or "",
                           e["classe_nom"] or "", e["parent_nom"] or "", e["parent_tel"] or "",
                           e["email"] or "", e["adresse"] or "", e["statut"]] for e in rows])
 
 
 def classe_pleine(db, classe_id, exclure_eleve=None):
-    """Règle métier: une classe ne dépasse pas sa capacité."""
+    """Rأ¨gle mأ©tier: une classe ne dأ©passe pas sa capacitأ©."""
     if not classe_id:
         return False
-    c = db.one("SELECT capacite FROM classes WHERE id = ?", (classe_id,))
-    sql = "SELECT COUNT(*) AS n FROM eleves WHERE classe_id = ? AND statut = 'actif'"
-    params = [classe_id]
+    c = db.one("SELECT capacite FROM classes WHERE id = ? AND ecole_id = ?", (classe_id, ecole()))
+    sql = "SELECT COUNT(*) AS n FROM eleves WHERE classe_id = ? AND ecole_id = ? AND statut = 'actif'"
+    params = [classe_id, ecole()]
     if exclure_eleve:
         sql += " AND id <> ?"
         params.append(exclure_eleve)
@@ -97,14 +97,14 @@ def ajouter():
         if g.user["plan"] == "free":
             n = db.one("SELECT COUNT(*) AS n FROM eleves WHERE ecole_id = ?", (ecole(),))["n"]
             if n >= current_app.config["LIMITE_FREE"]:
-                flash(f"Limite de {current_app.config['LIMITE_FREE']} élèves atteinte. Passez au Pro.", "error")
+                flash(f"Limite de {current_app.config['LIMITE_FREE']} أ©lأ¨ves atteinte. Passez au Pro.", "error")
                 return redirect(url_for("abonnement.index"))
         d = lire_formulaire()
         if d is None:
-            flash("Données invalides (nom, prénom et date au format AAAA-MM-JJ)", "error")
+            flash("Donnأ©es invalides (nom, prأ©nom et date au format AAAA-MM-JJ)", "error")
             return redirect(url_for("eleves.ajouter"))
         if d["statut"] == "actif" and classe_pleine(db, d["classe_id"]):
-            flash("Cette classe est complète (capacité atteinte).", "error")
+            flash("Cette classe est complأ¨te (capacitأ© atteinte).", "error")
             return redirect(url_for("eleves.ajouter"))
         numero = db.one("SELECT COALESCE(MAX(numero), 0) + 1 AS n FROM eleves WHERE ecole_id = ?", (ecole(),))["n"]
         debut = (g.user["annee_scolaire"] or "")[:4] or "0000"
@@ -113,9 +113,9 @@ def ajouter():
                parent_tel, email, adresse, statut, ecole_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (numero, f"{debut}-{numero:04d}", d["nom"], d["prenom"], d["date_naissance"], d["sexe"],
              d["classe_id"], d["parent_nom"], d["parent_tel"], d["email"], d["adresse"], d["statut"], ecole()))
-        journaliser(db, "Élève inscrit", f"{d['prenom']} {d['nom']}")
+        journaliser(db, "أ‰lأ¨ve inscrit", f"{d['prenom']} {d['nom']}")
         db.commit()
-        flash("Élève inscrit", "success")
+        flash("أ‰lأ¨ve inscrit", "success")
         return redirect(url_for("eleves.detail", eleve_id=eid))
     classes = db.query("SELECT * FROM classes WHERE ecole_id = ? ORDER BY nom", (ecole(),))
     return render_template("eleves/form.html", e=None, classes=classes)
@@ -161,20 +161,20 @@ def modifier(eleve_id):
     if request.method == "POST":
         d = lire_formulaire()
         if d is None:
-            flash("Données invalides", "error")
+            flash("Donnأ©es invalides", "error")
             return redirect(url_for("eleves.modifier", eleve_id=eleve_id))
         if (d["statut"] == "actif" and d["classe_id"] != e["classe_id"]
                 and classe_pleine(db, d["classe_id"], exclure_eleve=eleve_id)):
-            flash("Cette classe est complète (capacité atteinte).", "error")
+            flash("Cette classe est complأ¨te (capacitأ© atteinte).", "error")
             return redirect(url_for("eleves.modifier", eleve_id=eleve_id))
         db.execute(
             """UPDATE eleves SET nom=?, prenom=?, date_naissance=?, sexe=?, classe_id=?, parent_nom=?,
                parent_tel=?, email=?, adresse=?, statut=? WHERE id=? AND ecole_id=?""",
             (d["nom"], d["prenom"], d["date_naissance"], d["sexe"], d["classe_id"], d["parent_nom"],
              d["parent_tel"], d["email"], d["adresse"], d["statut"], eleve_id, ecole()))
-        journaliser(db, "Élève modifié", f"{d['prenom']} {d['nom']}")
+        journaliser(db, "أ‰lأ¨ve modifiأ©", f"{d['prenom']} {d['nom']}")
         db.commit()
-        flash("Élève modifié", "success")
+        flash("أ‰lأ¨ve modifiأ©", "success")
         return redirect(url_for("eleves.detail", eleve_id=eleve_id))
     classes = db.query("SELECT * FROM classes WHERE ecole_id = ? ORDER BY nom", (ecole(),))
     return render_template("eleves/form.html", e=e, classes=classes)
@@ -186,14 +186,14 @@ def supprimer(eleve_id):
     e = get_eleve_ou_404(eleve_id)
     db = get_db()
     if db.one("SELECT COUNT(*) AS n FROM paiements WHERE eleve_id = ?", (eleve_id,))["n"]:
-        flash("Impossible de supprimer: cet élève a des paiements. Passez-le en « inactif » à la place.", "error")
+        flash("Impossible de supprimer: cet أ©lأ¨ve a des paiements. Passez-le en آ« inactif آ» أ  la place.", "error")
         return redirect(url_for("eleves.detail", eleve_id=eleve_id))
     db.execute("DELETE FROM notes WHERE eleve_id = ?", (eleve_id,))
     db.execute("DELETE FROM absences WHERE eleve_id = ?", (eleve_id,))
     db.execute("DELETE FROM eleves WHERE id = ? AND ecole_id = ?", (eleve_id, ecole()))
-    journaliser(db, "Élève supprimé", f"{e['prenom']} {e['nom']}")
+    journaliser(db, "أ‰lأ¨ve supprimأ©", f"{e['prenom']} {e['nom']}")
     db.commit()
-    flash("Élève supprimé", "success")
+    flash("أ‰lأ¨ve supprimأ©", "success")
     return redirect(url_for("eleves.liste"))
 
 
@@ -210,7 +210,7 @@ def bulletin(eleve_id):
     if e["classe_id"]:
         calc = moyennes_classe(db, ecole(), e["classe_id"], trimestre)
         res = calc["resultats"].get(eleve_id, dict(par_matiere={}, generale=None))
-        # moyenne de la classe par matière
+        # moyenne de la classe par matiأ¨re
         for mid, moy in sorted(res["par_matiere"].items(), key=lambda x: calc["matieres"][x[0]]["nom"]):
             autres = [r["par_matiere"][mid] for r in calc["resultats"].values() if mid in r["par_matiere"]]
             lignes.append(dict(matiere=calc["matieres"][mid]["nom"], coef=calc["matieres"][mid]["coefficient"],
@@ -237,7 +237,7 @@ def norm(texte):
 def importer():
     if request.method == "POST":
         if not est_pro():
-            flash("L'import CSV est réservé au plan Pro.", "error")
+            flash("L'import CSV est rأ©servأ© au plan Pro.", "error")
             return redirect(url_for("abonnement.index"))
         fichier = request.files.get("fichier")
         if not fichier or not fichier.filename:
@@ -249,7 +249,7 @@ def importer():
         lecteur = csv.DictReader(io.StringIO(brut), delimiter=delim)
         lecteur.fieldnames = [norm(n) for n in (lecteur.fieldnames or [])]
         if "nom" not in lecteur.fieldnames or "prenom" not in lecteur.fieldnames:
-            flash("Colonnes « nom » et « prenom » introuvables. Téléchargez le modèle CSV.", "error")
+            flash("Colonnes آ« nom آ» et آ« prenom آ» introuvables. Tأ©lأ©chargez le modأ¨le CSV.", "error")
             return redirect(url_for("eleves.importer"))
 
         db = get_db()
@@ -260,14 +260,14 @@ def importer():
         importes, erreurs = 0, []
         for i, ligne in enumerate(lecteur, start=2):
             if i - 1 > 500:
-                erreurs.append("Limite de 500 lignes atteinte, le reste est ignoré.")
+                erreurs.append("Limite de 500 lignes atteinte, le reste est ignorأ©.")
                 break
             nom, prenom = (ligne.get("nom") or "").strip(), (ligne.get("prenom") or "").strip()
             if not nom and not prenom:
                 continue
             naissance = (ligne.get("date_naissance") or "").strip()
             if not nom or not prenom or (naissance and not date_ok(naissance)):
-                erreurs.append(f"Ligne {i} ({prenom} {nom}): nom/prénom manquant ou date invalide (AAAA-MM-JJ)")
+                erreurs.append(f"Ligne {i} ({prenom} {nom}): nom/prأ©nom manquant ou date invalide (AAAA-MM-JJ)")
                 continue
             cl = (ligne.get("classe") or "").strip()
             cid = None
@@ -286,9 +286,9 @@ def importer():
                  (ligne.get("email") or "").strip(), (ligne.get("adresse") or "").strip(), ecole()))
             importes += 1
         if importes:
-            journaliser(db, "Import CSV", f"{importes} élève(s) importé(s)")
+            journaliser(db, "Import CSV", f"{importes} أ©lأ¨ve(s) importأ©(s)")
         db.commit()
-        flash(f"{importes} élève(s) importé(s)." + (f" {len(erreurs)} ligne(s) ignorée(s)." if erreurs else ""),
+        flash(f"{importes} أ©lأ¨ve(s) importأ©(s)." + (f" {len(erreurs)} ligne(s) ignorأ©e(s)." if erreurs else ""),
               "success" if importes else "error")
         for e in erreurs[:5]:
             flash(e, "error")
@@ -305,3 +305,4 @@ def modele():
                "Trabelsi;Sara;2013-11-03;F;6A;Mounir Trabelsi;98123456;;Sfax\n")
     return Response(contenu, mimetype="text/csv; charset=utf-8",
                     headers={"Content-Disposition": "attachment; filename=modele_eleves.csv"})
+

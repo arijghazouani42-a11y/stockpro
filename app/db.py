@@ -127,6 +127,30 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_paiements_num ON paiements(ecole_id, numero
 CREATE INDEX IF NOT EXISTS idx_eleves_ecole ON eleves(ecole_id);
 CREATE INDEX IF NOT EXISTS idx_absences_ecole ON absences(ecole_id);
 CREATE INDEX IF NOT EXISTS idx_journal_ecole ON journal_ecole(ecole_id);
+CREATE TABLE IF NOT EXISTS messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    expediteur_id INTEGER NOT NULL REFERENCES utilisateurs(id),
+    destinataire_id INTEGER NOT NULL REFERENCES utilisateurs(id),
+    sujet TEXT NOT NULL,
+    contenu TEXT NOT NULL,
+    lu INTEGER NOT NULL DEFAULT 0,
+    ecole_id INTEGER NOT NULL REFERENCES ecoles(id),
+    cree_le TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_messages_ecole ON messages(ecole_id, destinataire_id);
+CREATE TABLE IF NOT EXISTS devoirs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    classe_id INTEGER NOT NULL REFERENCES classes(id),
+    matiere_id INTEGER NOT NULL REFERENCES matieres(id),
+    enseignant_id INTEGER REFERENCES utilisateurs(id),
+    titre TEXT NOT NULL,
+    consigne TEXT NOT NULL,
+    date_limite TEXT NOT NULL,
+    corrige TEXT,
+    ecole_id INTEGER NOT NULL REFERENCES ecoles(id),
+    cree_le TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_devoirs_ecole ON devoirs(ecole_id);
 """
 
 TABLES = re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", SCHEMA_SQLITE)

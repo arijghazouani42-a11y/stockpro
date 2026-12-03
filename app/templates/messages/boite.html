@@ -1,0 +1,54 @@
+﻿{% extends "base.html" %}
+{% block title %}Messagerie · SchoolPro{% endblock %}
+{% block content %}
+<div class="page-head" style="margin-bottom:1.2rem;">
+  <h1>Messagerie interne & Notifications</h1>
+  <p class="muted">Échanges sécurisés au sein de l'école (messages archivés et non modifiables)</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem;">
+  <form method="post" action="{{ url_for('messages.envoyer') }}" class="card" style="padding:1.2rem;display:grid;gap:.8rem;align-content:start;">
+    {{ csrf_field() }}
+    <h3>Nouveau message</h3>
+    <div>
+      <label>Destinataire *</label>
+      <select name="destinataire_id" required>
+        <option value="">-- Choisir un utilisateur --</option>
+        {% for u in utilisateurs %}
+        <option value="{{ u.id }}">{{ u.nom }} ({{ ROLES_LABEL.get(u.role, u.role) }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Objet *</label>
+      <input type="text" name="sujet" required placeholder="Ex: Suivi scolaire">
+    </div>
+    <div>
+      <label>Message *</label>
+      <textarea name="contenu" rows="5" required placeholder="Votre message..."></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Envoyer</button>
+  </form>
+  <div style="display:grid;gap:1rem;">
+    <div class="card" style="padding:1.2rem;">
+      <h3>Boîte de réception ({{ recus|length }})</h3>
+      {% for m in recus %}
+      <div style="border-top:1px solid var(--border,#ddd);padding:.8rem 0;margin-top:.6rem;">
+        <strong>{{ m.sujet }}</strong>
+        <p class="muted" style="font-size:.85rem;">De : {{ m.exp_nom }} · {{ m.cree_le|dt }}</p>
+        <p style="margin-top:.4rem;white-space:pre-line;">{{ m.contenu }}</p>
+      </div>
+      {% else %}<p class="muted">Aucun message reçu.</p>{% endfor %}
+    </div>
+    <div class="card" style="padding:1.2rem;">
+      <h3>Messages envoyés ({{ envoyes|length }})</h3>
+      {% for m in envoyes %}
+      <div style="border-top:1px solid var(--border,#ddd);padding:.8rem 0;margin-top:.6rem;">
+        <strong>{{ m.sujet }}</strong>
+        <p class="muted" style="font-size:.85rem;">À : {{ m.dest_nom }} · {{ m.cree_le|dt }}</p>
+        <p style="margin-top:.4rem;white-space:pre-line;">{{ m.contenu }}</p>
+      </div>
+      {% else %}<p class="muted">Aucun message envoyé.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+﻿{% extends "base.html" %}
+{% block title %}Calendrier scolaire · SchoolPro{% endblock %}
+{% block content %}
+<div class="page-head" style="margin-bottom:1.2rem;">
+  <h1>Calendrier scolaire</h1>
+  <p class="muted">Vue d'ensemble des devoirs à rendre, contrôles, DS, examens et oraux</p>
+</div>
+
+<form method="get" class="card" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem;padding:1rem;">
+  <select name="classe">
+    <option value="">Toutes les classes</option>
+    {% for c in classes %}
+    <option value="{{ c.id }}" {{ 'selected' if classe == c.id|string }}>{{ c.nom }}</option>
+    {% endfor %}
+  </select>
+  <select name="type">
+    <option value="">Toutes les échéances</option>
+    <option value="devoir" {{ 'selected' if filtre_type == 'devoir' }}>Devoirs à faire</option>
+    <option value="evaluation" {{ 'selected' if filtre_type == 'evaluation' }}>Contrôles, DS, Examens & Oraux</option>
+  </select>
+  <button class="btn" type="submit">Filtrer</button>
+</form>
+
+{% if evenements %}
+<div class="card" style="overflow-x:auto;">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Statut</th>
+        <th>Type</th>
+        <th>Classe</th>
+        <th>Matière</th>
+        <th>Titre / Échéance</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ev in evenements %}
+      <tr>
+        <td><strong>{{ ev.date|datefr }}</strong></td>
+        <td>
+          {% if ev.date < today %}<span class="muted">Passé</span>
+          {% elif ev.date == today %}<strong>Aujourd'hui</strong>
+          {% else %}<span>À venir</span>{% endif %}
+        </td>
+        <td><span class="badge">{{ ev.badge }}</span></td>
+        <td>{{ ev.classe }}</td>
+        <td>{{ ev.matiere }}</td>
+        <td>
+          <strong>{{ ev.titre }}</strong>
+          {% if ev.detail %}<div class="muted" style="font-size:.85rem;">{{ ev.detail }}</div>{% endif %}
+        </td>
+        <td>
+          {% if ev.categorie == 'evaluation' %}
+          <a class="btn" href="{{ url_for('notes.saisie', eval_id=ev.lien_id) }}">Voir notes</a>
+          {% else %}
+          <a class="btn" href="{{ url_for('devoirs.liste', classe=classe) }}">Voir devoir</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card" style="padding:2rem;text-align:center;">
+  <p class="muted">Aucune échéance (devoir ou évaluation avec date) enregistrée.</p>
+</div>
+{% endif %}
+{% endblock %}

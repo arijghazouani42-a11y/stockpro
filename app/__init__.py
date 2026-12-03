@@ -1,108 +1,81 @@
+﻿import os
 import secrets
-from datetime import datetime, timezone
-
-from flask import Flask, g, session, request, abort, render_template
+from flask import Flask, Blueprint, g, session, request, abort
 from markupsafe import Markup
 
 from config import Config
-from .db import close_db, get_db
-from .utils import TUNIS, ROLES_LABEL, JOURS
+from .db import close_db, init_db, get_db
+from .utils import ROLES_LABEL, JOURS
 
 
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
-    app.config["DB_LABEL"] = ("Supabase (PostgreSQL)" if app.config["DATABASE_URL"]
-                              else f"SQLite ({app.config['SQLITE_PATH']})")
-    app.teardown_appcontext(close_db)
+    app.config.setdefault("DB_LABEL", "PostgreSQL" if app.config.get("DATABASE_URL") else f"SQLite ({app.config.get('SQLITE_PATH', 'ecole.db')})")
 
-    # ----- Blueprints (kol partie fi module mostaqel) -----
     from . import (auth, main, referentiels, eleves, emploi, notes, absences,
-                   paiements, abonnement, journal)
-    for bp in (auth.bp, main.bp, referentiels.bp_classe, referentiels.bp_matiere,
-               referentiels.bp_ens, eleves.bp, emploi.bp, notes.bp, absences.bp,
-               paiements.bp, abonnement.bp, journal.bp):
+                   paiements, abonnement, journal, devoirs, calendrier, messages)
+    for bp in (auth.bp, main.bp, *[v for v in vars(referentiels).values() if isinstance(v, Blueprint)],
+               eleves.bp, emploi.bp, notes.bp, absences.bp, paiements.bp,
+               abonnement.bp, journal.bp, devoirs.bp, calendrier.bp, messages.bp):
         app.register_blueprint(bp)
 
-    # ----- Protection CSRF simple -----
-    @app.before_request
-    def verifier_csrf():
-        if request.method == "POST":
-            envoye = request.form.get("csrf_token", "")
-            attendu = session.get("csrf_token", "")
-            if not attendu or not secrets.compare_digest(envoye, attendu):
-                abort(400)
+    def get_csrf():
+        if "_csrf" not in session:
+            session["_csrf"] = secrets.token_hex(24)
+        return session["_csrf"]
 
-    def csrf_token():
-        if "csrf_token" not in session:
-            session["csrf_token"] = secrets.token_hex(16)
-        return session["csrf_token"]
+    @app.before_request
+    def avant_requete():
+        g.user = get_db().one("SELECT u.*, e.nom AS ecole_nom, e.plan, e.annee_scolaire FROM utilisateurs u JOIN ecoles e ON e.id = u.ecole_id WHERE u.id = ?", (session["user_id"],)) if session.get("user_id") else None
+        if request.method == "POST" and not app.config.get("TESTING"):
+            tok = request.form.get("csrf_token", "")
+            if not tok or tok != session.get("_csrf"):
+                abort(403)
+
+    app.teardown_appcontext(close_db)
 
     @app.context_processor
     def globals_templates():
         nb_alertes = 0
         if getattr(g, "user", None):
-            from .calculs import nb_alertes_absences
-            nb_alertes = nb_alertes_absences(get_db(), g.user["ecole_id"],
-                                             app.config["SEUIL_ABSENCES"])
+            from . import calculs
+            fn = getattr(calculs, "alertes_absences", None) or getattr(calculs, "alertes", None)
+            nb_alertes = len(fn(g.user["ecole_id"])) if fn else 0
         return dict(
-            csrf_field=lambda: Markup(
-                f'<input type="hidden" name="csrf_token" value="{csrf_token()}">'),
-            nb_alertes=nb_alertes,
-            LIMITE_FREE=app.config["LIMITE_FREE"],
-            MAX_EQUIPE_FREE=app.config["MAX_EQUIPE_FREE"],
-            SEUIL_ABSENCES=app.config["SEUIL_ABSENCES"],
+            csrf_field=lambda: Markup(f'<input type="hidden" name="csrf_token" value="{get_csrf()}">'),
             ROLES_LABEL=ROLES_LABEL,
             JOURS=JOURS,
-            annee=datetime.now(TUNIS).year,
+            nb_alertes=nb_alertes,
         )
 
-    # ----- Filtres d'affichage -----
-    def _en_datetime(v):
-        if isinstance(v, str):
-            v = datetime.fromisoformat(v)
-        if v.tzinfo is None:
-            v = v.replace(tzinfo=timezone.utc)
-        return v.astimezone(TUNIS)
-
-    @app.template_filter("dt")
-    def filtre_dt(v):
-        return _en_datetime(v).strftime("%d/%m/%Y %H:%M") if v else ""
-
-    @app.template_filter("jour")
-    def filtre_jour(v):
-        return _en_datetime(v).strftime("%d/%m/%Y") if v else ""
+    @app.template_filter("money")
+    def money(v):
+        try:
+            return f"{float(v or 0):,.2f} DT".replace(",", " ")
+        except (ValueError, TypeError):
+            return "0.00 DT"
 
     @app.template_filter("datefr")
-    def filtre_datefr(v):          # 'YYYY-MM-DD' -> 'DD/MM/YYYY'
-        try:
-            return datetime.strptime(str(v)[:10], "%Y-%m-%d").strftime("%d/%m/%Y")
-        except ValueError:
-            return v or ""
+    def datefr(s):
+        if not s or len(str(s)) < 10:
+            return s or ""
+        p = str(s)[:10].split("-")
+        return f"{p[2]}/{p[1]}/{p[0]}" if len(p) == 3 else s
 
-    @app.template_filter("money")
-    def filtre_money(v):
-        return "{:,.2f}".format(float(v or 0)).replace(",", " ") + " DT"
-
-    @app.template_filter("note")
-    def filtre_note(v):
-        return "-" if v is None else "{:.2f}".format(float(v))
-
-    # ----- Pages d'erreur -----
-    @app.errorhandler(404)
-    def err_404(e):
-        return render_template("errors/404.html"), 404
+    @app.template_filter("dt")
+    def dt(s):
+        return str(s)[:16].replace("T", " ") if s else ""
 
     @app.errorhandler(403)
-    def err_403(e):
-        return render_template("errors/403.html"), 403
+    def err403(e):
+        return "Accès refusé (403).", 403
 
-    @app.errorhandler(400)
-    def err_400(e):
-        return render_template("errors/400.html"), 400
+    @app.errorhandler(404)
+    def err404(e):
+        return "Page introuvable (404).", 404
 
-    @app.errorhandler(500)
-    def err_500(e):
-        return render_template("errors/500.html"), 500
+    with app.app_context():
+        init_db(app)
 
     return app

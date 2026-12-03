@@ -20,6 +20,8 @@
       <a href="{{ url_for('classes.liste') }}" class="{{ 'active' if bp == 'classes' }}"><span class="ico">🏫</span> Classes</a>
       <div class="nav-title">Pédagogie</div>
       <a href="{{ url_for('notes.liste') }}" class="{{ 'active' if bp == 'notes' }}"><span class="ico">📝</span> Notes</a>
+      <a href="{{ url_for('devoirs.liste') }}" class="{{ 'active' if bp == 'devoirs' }}"><span class="ico">📚</span> Devoirs</a>
+      <a href="{{ url_for('calendrier.index') }}" class="{{ 'active' if bp == 'calendrier' }}"><span class="ico">📅</span> Calendrier</a>
       <a href="{{ url_for('absences.appel') }}" class="{{ 'active' if bp == 'absences' }}"><span class="ico">📋</span> Absences
         {% if nb_alertes %}<span class="count">{{ nb_alertes }}</span>{% endif %}</a>
       <a href="{{ url_for('emploi.index') }}" class="{{ 'active' if bp == 'emploi' }}"><span class="ico">🗓️</span> Emploi du temps</a>
