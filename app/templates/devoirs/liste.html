@@ -1,10 +1,10 @@
-ï»¿{% extends "base.html" %}
-{% block title %}Devoirs Ã  faire Â· SchoolPro{% endblock %}
+{% extends "base.html" %}
+{% block title %}Devoirs à faire · SchoolPro{% endblock %}
 {% block content %}
 <div class="page-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem;">
   <div>
-    <h1>Devoirs Ã  faire (Homework)</h1>
-    <p class="muted">Consignes, dates limites de remise et corrigÃ©s par classe</p>
+    <h1>Devoirs à faire (Homework)</h1>
+    <p class="muted">Consignes, dates limites de remise et corrigés par classe</p>
   </div>
   {% if g.user.role in ('admin', 'enseignant') %}
   <a class="btn btn-primary" href="{{ url_for('devoirs.nouveau') }}">+ Publier un devoir</a>
@@ -19,7 +19,7 @@
     {% endfor %}
   </select>
   <select name="matiere">
-    <option value="">Toutes les matiÃ¨res</option>
+    <option value="">Toutes les matières</option>
     {% for m in matieres %}
     <option value="{{ m.id }}" {{ 'selected' if matiere == m.id|string }}>{{ m.nom }}</option>
     {% endfor %}
@@ -37,8 +37,8 @@
         <span class="badge">{{ d.matiere_nom }}</span>
         <strong style="font-size:1.1rem;margin-left:.4rem;">{{ d.titre }}</strong>
         <p class="muted" style="margin:.3rem 0;">Date limite : <strong>{{ d.date_limite|datefr }}</strong>
-          {% if d.date_limite < today %}(Ã‰chÃ©ance passÃ©e){% elif d.date_limite == today %}(Aujourd'hui !){% endif %}
-          {% if d.auteur_nom %} Â· Par {{ d.auteur_nom }}{% endif %}
+          {% if d.date_limite < today %}(Echéance passée){% elif d.date_limite == today %}(Aujourd'hui !){% endif %}
+          {% if d.auteur_nom %} · Par {{ d.auteur_nom }}{% endif %}
         </p>
       </div>
       {% if g.user.role in ('admin', 'enseignant') %}
@@ -54,7 +54,7 @@
     <p style="margin-top:.8rem;white-space:pre-line;">{{ d.consigne }}</p>
     {% if d.corrige %}
     <details style="margin-top:.8rem;">
-      <summary style="cursor:pointer;font-weight:600;">Voir le corrigÃ©</summary>
+      <summary style="cursor:pointer;font-weight:600;">Voir le corrigé</summary>
       <p style="margin-top:.5rem;white-space:pre-line;">{{ d.corrige }}</p>
     </details>
     {% endif %}
@@ -63,8 +63,9 @@
 </div>
 {% else %}
 <div class="card" style="padding:2rem;text-align:center;">
-  <p class="muted">Aucun devoir publiÃ© pour le moment.</p>
+  <p class="muted">Aucun devoir publié pour le moment.</p>
 </div>
 {% endif %}
 {% endblock %}
+
 

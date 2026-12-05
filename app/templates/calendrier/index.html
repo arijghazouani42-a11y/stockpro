@@ -1,9 +1,9 @@
-ï»¿{% extends "base.html" %}
-{% block title %}Calendrier scolaire Â· SchoolPro{% endblock %}
+{% extends "base.html" %}
+{% block title %}Calendrier scolaire · SchoolPro{% endblock %}
 {% block content %}
 <div class="page-head" style="margin-bottom:1.2rem;">
   <h1>Calendrier scolaire</h1>
-  <p class="muted">Vue d'ensemble des devoirs Ã  rendre, contrÃ´les, DS, examens et oraux</p>
+  <p class="muted">Vue d'ensemble des devoirs à rendre, contrôles, DS, examens et oraux</p>
 </div>
 
 <form method="get" class="card" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem;padding:1rem;">
@@ -14,9 +14,9 @@
     {% endfor %}
   </select>
   <select name="type">
-    <option value="">Toutes les Ã©chÃ©ances</option>
-    <option value="devoir" {{ 'selected' if filtre_type == 'devoir' }}>Devoirs Ã  faire</option>
-    <option value="evaluation" {{ 'selected' if filtre_type == 'evaluation' }}>ContrÃ´les, DS, Examens & Oraux</option>
+    <option value="">Toutes les échéances</option>
+    <option value="devoir" {{ 'selected' if filtre_type == 'devoir' }}>Devoirs à faire</option>
+    <option value="evaluation" {{ 'selected' if filtre_type == 'evaluation' }}>Contrôles, DS, Examens & Oraux</option>
   </select>
   <button class="btn" type="submit">Filtrer</button>
 </form>
@@ -30,8 +30,8 @@
         <th>Statut</th>
         <th>Type</th>
         <th>Classe</th>
-        <th>MatiÃ¨re</th>
-        <th>Titre / Ã‰chÃ©ance</th>
+        <th>Matière</th>
+        <th>Titre / Echéance</th>
         <th>Action</th>
       </tr>
     </thead>
@@ -40,9 +40,9 @@
       <tr>
         <td><strong>{{ ev.date|datefr }}</strong></td>
         <td>
-          {% if ev.date < today %}<span class="muted">PassÃ©</span>
+          {% if ev.date < today %}<span class="muted">Passé</span>
           {% elif ev.date == today %}<strong>Aujourd'hui</strong>
-          {% else %}<span>Ã€ venir</span>{% endif %}
+          {% else %}<span>A venir</span>{% endif %}
         </td>
         <td><span class="badge">{{ ev.badge }}</span></td>
         <td>{{ ev.classe }}</td>
@@ -65,7 +65,8 @@
 </div>
 {% else %}
 <div class="card" style="padding:2rem;text-align:center;">
-  <p class="muted">Aucune Ã©chÃ©ance (devoir ou Ã©valuation avec date) enregistrÃ©e.</p>
+  <p class="muted">Aucune échéance (devoir ou évaluation avec date) enregistrée.</p>
 </div>
 {% endif %}
 {% endblock %}
+

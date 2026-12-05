@@ -30,7 +30,7 @@
     <tbody>
     {% for c in par_classe %}
     <tr><td><strong>{{ c.nom }}</strong></td><td class="num">{{ c.effectif }}</td><td class="num">{{ c.notes }}</td>
-        <td class="num">{{ c.moyenne|note }}</td>
+        <td class="num">{{ c.moyenne|round(2) }}</td>
         <td class="num">{% if c.reussite is not none %}<span class="badge {{ 'ok' if c.reussite >= 50 else 'danger' }}">{{ '%.0f'|format(c.reussite) }} %</span>{% else %}-{% endif %}</td></tr>
     {% else %}<tr><td colspan="5" class="empty">Aucune classe.</td></tr>{% endfor %}
     </tbody>
@@ -38,7 +38,7 @@
 </div>
 <div class="card"><h3>🏆 Meilleurs élèves</h3>
   <table><tbody>
-  {% for t in top5 %}<tr><td><strong>#{{ loop.index }}</strong> {{ t.nom }} <span class="muted">{{ t.classe }}</span></td><td class="num"><span class="badge ok">{{ t.moyenne|note }} / 20</span></td></tr>
+  {% for t in top5 %}<tr><td><strong>#{{ loop.index }}</strong> {{ t.nom }} <span class="muted">{{ t.classe }}</span></td><td class="num"><span class="badge ok">{{ t.moyenne|round(2) }} / 20</span></td></tr>
   {% else %}<tr><td class="empty">Aucune note enregistrée.</td></tr>{% endfor %}
   </tbody></table></div>
 {% else %}
@@ -46,3 +46,4 @@
   Disponibles avec le plan Pro. <a href="{{ url_for('abonnement.index') }}">Passer au Pro</a></p></div>
 {% endif %}
 {% endblock %}
+

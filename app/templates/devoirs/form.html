@@ -1,5 +1,5 @@
-ï»¿{% extends "base.html" %}
-{% block title %}{{ 'Modifier' if d else 'Nouveau' }} devoir Â· SchoolPro{% endblock %}
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if d else 'Nouveau' }} devoir · SchoolPro{% endblock %}
 {% block content %}
 <div style="max-width:650px;margin:0 auto;">
   <h1>{{ 'Modifier le devoir' if d else 'Publier un devoir' }}</h1>
@@ -15,9 +15,9 @@
       </select>
     </div>
     <div>
-      <label>MatiÃ¨re *</label>
+      <label>Matière *</label>
       <select name="matiere_id" required>
-        <option value="">-- Choisir une matiÃ¨re --</option>
+        <option value="">-- Choisir une matière --</option>
         {% for m in matieres %}
         <option value="{{ m.id }}" {{ 'selected' if d and d.matiere_id == m.id }}>{{ m.nom }}</option>
         {% endfor %}
@@ -32,12 +32,12 @@
       <input type="date" name="date_limite" required value="{{ d.date_limite if d else today }}">
     </div>
     <div>
-      <label>Consignes dÃ©taillÃ©es *</label>
-      <textarea name="consigne" rows="5" required placeholder="DÃ©taillez le travail demandÃ© aux Ã©lÃ¨ves...">{{ d.consigne if d else '' }}</textarea>
+      <label>Consignes détaillées *</label>
+      <textarea name="consigne" rows="5" required placeholder="Détaillez le travail demandé aux élèves...">{{ d.consigne if d else '' }}</textarea>
     </div>
     <div>
-      <label>CorrigÃ© (optionnel)</label>
-      <textarea name="corrige" rows="4" placeholder="Vous pouvez ajouter le corrigÃ© maintenant ou aprÃ¨s la date limite...">{{ d.corrige if d else '' }}</textarea>
+      <label>Corrigé (optionnel)</label>
+      <textarea name="corrige" rows="4" placeholder="Vous pouvez ajouter le corrigé maintenant ou après la date limite...">{{ d.corrige if d else '' }}</textarea>
     </div>
     <div style="display:flex;gap:.8rem;">
       <button class="btn btn-primary" type="submit">Enregistrer</button>
@@ -46,3 +46,4 @@
   </form>
 </div>
 {% endblock %}
+
