@@ -5,7 +5,7 @@
 <div class="page-head"><div><h2>Historique des absences</h2><div class="sub">Absences, retards et justifications</div></div>
   <a class="btn btn-primary" href="{{ url_for('absences.appel') }}">📋 Faire l'appel</a></div>
 {% if alertes %}
-<div class="card" style="border-left:5px solid var(--danger);"><h3>🔔 Élèves à surveiller (≥ {{ SEUIL_ABSENCES }} absences non justifiées)</h3>
+<div class="card" style="border-left:5px solid var(--danger);"><h3>🔔 Élèves à surveiller (≥ {{ 3 }} absences non justifiées)</h3>
   {% for a in alertes %}<p style="margin:6px 0;"><a href="{{ url_for('eleves.detail', eleve_id=a.id) }}"><strong>{{ a.prenom }} {{ a.nom }}</strong></a>
     <span class="muted">{{ a.classe_nom or '' }}</span> <span class="badge danger">{{ a.n }} absences</span></p>{% endfor %}</div>
 {% endif %}
@@ -32,4 +32,5 @@
 </table></div>
 {{ pager(page) }}
 {% endblock %}
+
 

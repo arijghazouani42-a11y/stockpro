@@ -37,7 +37,7 @@
 {% endif %}
 
 <div class="grid grid-2">
-  <div class="card"><h3>🔔 Élèves à surveiller (≥ {{ SEUIL_ABSENCES }} absences non justifiées)</h3>
+  <div class="card"><h3>🔔 Élèves à surveiller (≥ {{ 3 }} absences non justifiées)</h3>
     {% if alertes %}<table><tbody>
       {% for a in alertes %}<tr><td><a href="{{ url_for('eleves.detail', eleve_id=a.id) }}">{{ a.prenom }} {{ a.nom }}</a> <span class="muted">{{ a.classe_nom or '' }}</span></td>
         <td class="num"><span class="badge danger">{{ a.n }} absences</span></td></tr>{% endfor %}
@@ -76,4 +76,5 @@
 })();
 </script>
 {% endblock %}
+
 

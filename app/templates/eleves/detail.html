@@ -24,11 +24,11 @@
     </dl></div>
   <div class="card"><h3>📋 Assiduité</h3>
     <dl class="kv">
-      <dt>Absences non justifiées</dt><dd><span class="badge {{ 'danger' if abs_stats.non_just >= SEUIL_ABSENCES else 'ok' }}">{{ abs_stats.non_just }}</span></dd>
+      <dt>Absences non justifiées</dt><dd><span class="badge {{ 'danger' if abs_stats.non_just >= 3 else 'ok' }}">{{ abs_stats.non_just }}</span></dd>
       <dt>Absences justifiées</dt><dd>{{ abs_stats.just }}</dd>
       <dt>Retards</dt><dd>{{ abs_stats.retards }}</dd>
     </dl>
-    {% if abs_stats.non_just >= SEUIL_ABSENCES %}<p class="muted" style="margin-top:10px;">⚠️ Seuil d'alerte atteint ({{ SEUIL_ABSENCES }}). Contactez le parent.</p>{% endif %}
+    {% if abs_stats.non_just >= 3 %}<p class="muted" style="margin-top:10px;">⚠️ Seuil d'alerte atteint ({{ 3 }}). Contactez le parent.</p>{% endif %}
     {% if g.user.role != 'enseignant' %}
     <h3 style="margin-top:18px;">💳 Scolarité</h3>
     <dl class="kv"><dt>Frais annuels</dt><dd>{{ solde.du|money }}</dd><dt>Payé</dt><dd>{{ solde.paye|money }}</dd>
@@ -51,4 +51,5 @@
     <td>{{ p.date_paiement|datefr }}</td><td>{{ p.motif }}</td><td class="num"><strong>{{ p.montant|money }}</strong></td><td>{{ statut_pay(p.statut) }}</td></tr>{% endfor %}</tbody></table></div>
 {% endif %}
 {% endblock %}
+
 
