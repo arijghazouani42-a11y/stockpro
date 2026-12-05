@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}SchoolPro · Gestion d'école{% endblock %}</title>
+  <title>{% block title %}SchoolPro آ· Gestion d'أ©cole{% endblock %}</title>
   <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -12,53 +12,53 @@
 {% if g.user %}
 <div class="layout">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="{{ url_for('main.dashboard') }}" style="text-decoration:none;"><span class="logo">🎓</span> SchoolPro</a>
+    <a class="brand" href="{{ url_for('main.dashboard') }}" style="text-decoration:none;"><span class="logo">ًںژ“</span> SchoolPro</a>
     <nav>
       <div class="nav-title">Principal</div>
-      <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if request.endpoint == 'main.dashboard' }}"><span class="ico">📊</span> Dashboard</a>
-      <a href="{{ url_for('eleves.liste') }}" class="{{ 'active' if bp == 'eleves' }}"><span class="ico">🧑‍🎓</span> Élèves</a>
-      <a href="{{ url_for('classes.liste') }}" class="{{ 'active' if bp == 'classes' }}"><span class="ico">🏫</span> Classes</a>
-      <div class="nav-title">Pédagogie</div>
-      <a href="{{ url_for('notes.liste') }}" class="{{ 'active' if bp == 'notes' }}"><span class="ico">📝</span> Notes</a>
-      <a href="{{ url_for('devoirs.liste') }}" class="{{ 'active' if bp == 'devoirs' }}"><span class="ico">📚</span> Devoirs</a>
-      <a href="{{ url_for('calendrier.index') }}" class="{{ 'active' if bp == 'calendrier' }}"><span class="ico">📅</span> Calendrier</a>
-      <a href="{{ url_for('absences.appel') }}" class="{{ 'active' if bp == 'absences' }}"><span class="ico">📋</span> Absences
+      <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if request.endpoint == 'main.dashboard' }}"><span class="ico">ًں“ٹ</span> Dashboard</a>
+      <a href="{{ url_for('eleves.liste') }}" class="{{ 'active' if bp == 'eleves' }}"><span class="ico">ًں§‘â€چًںژ“</span> أ‰lأ¨ves</a>
+      <a href="{{ url_for('classes.liste') }}" class="{{ 'active' if bp == 'classes' }}"><span class="ico">ًںڈ«</span> Classes</a>
+      <div class="nav-title">Pأ©dagogie</div>
+      <a href="{{ url_for('notes.liste') }}" class="{{ 'active' if bp == 'notes' }}"><span class="ico">ًں“‌</span> Notes</a>
+      <a href="{{ url_for('devoirs.liste') }}" class="{{ 'active' if bp == 'devoirs' }}"><span class="ico">ًں“ڑ</span> Devoirs</a>
+      <a href="{{ url_for('calendrier.index') }}" class="{{ 'active' if bp == 'calendrier' }}"><span class="ico">ًں“…</span> Calendrier</a>
+      <a href="{{ url_for('absences.appel') }}" class="{{ 'active' if bp == 'absences' }}"><span class="ico">ًں“‹</span> Absences
         {% if nb_alertes %}<span class="count">{{ nb_alertes }}</span>{% endif %}</a>
-      <a href="{{ url_for('emploi.index') }}" class="{{ 'active' if bp == 'emploi' }}"><span class="ico">🗓️</span> Emploi du temps</a>
-      <a href="{{ url_for('matieres.liste') }}" class="{{ 'active' if bp == 'matieres' }}"><span class="ico">📚</span> Matières</a>
-      <a href="{{ url_for('enseignants.liste') }}" class="{{ 'active' if bp == 'enseignants' }}"><span class="ico">👩‍🏫</span> Enseignants</a>
+      <a href="{{ url_for('emploi.index') }}" class="{{ 'active' if bp == 'emploi' }}"><span class="ico">ًں—“ï¸ڈ</span> Emploi du temps</a>
+      <a href="{{ url_for('matieres.liste') }}" class="{{ 'active' if bp == 'matieres' }}"><span class="ico">ًں“ڑ</span> Matiأ¨res</a>
+      <a href="{{ url_for('enseignants.liste') }}" class="{{ 'active' if bp == 'enseignants' }}"><span class="ico">ًں‘©â€چًںڈ«</span> Enseignants</a>
       {% if g.user.role != 'enseignant' %}
       <div class="nav-title">Finance</div>
-      <a href="{{ url_for('paiements.liste') }}" class="{{ 'active' if request.endpoint in ('paiements.liste', 'paiements.nouveau', 'paiements.recu') }}"><span class="ico">💳</span> Paiements</a>
-      <a href="{{ url_for('paiements.impayes') }}" class="{{ 'active' if request.endpoint == 'paiements.impayes' }}"><span class="ico">⏳</span> Impayés</a>
-      <a href="{{ url_for('main.rapports') }}" class="{{ 'active' if request.endpoint == 'main.rapports' }}"><span class="ico">📈</span> Rapports</a>
+      <a href="{{ url_for('paiements.liste') }}" class="{{ 'active' if request.endpoint in ('paiements.liste', 'paiements.nouveau', 'paiements.recu') }}"><span class="ico">ًں’³</span> Paiements</a>
+      <a href="{{ url_for('paiements.impayes') }}" class="{{ 'active' if request.endpoint == 'paiements.impayes' }}"><span class="ico">âڈ³</span> Impayأ©s</a>
+      <a href="{{ url_for('main.rapports') }}" class="{{ 'active' if request.endpoint == 'main.rapports' }}"><span class="ico">ًں“ˆ</span> Rapports</a>
       {% endif %}
       <div class="nav-title">Compte</div>
       {% if g.user.role == 'admin' %}
-      <a href="{{ url_for('auth.equipe') }}" class="{{ 'active' if request.endpoint == 'auth.equipe' }}"><span class="ico">👥</span> Équipe</a>
-      <a href="{{ url_for('journal.index') }}" class="{{ 'active' if bp == 'journal' }}"><span class="ico">🕘</span> Journal</a>
+      <a href="{{ url_for('auth.equipe') }}" class="{{ 'active' if request.endpoint == 'auth.equipe' }}"><span class="ico">ًں‘¥</span> أ‰quipe</a>
+      <a href="{{ url_for('journal.index') }}" class="{{ 'active' if bp == 'journal' }}"><span class="ico">ًں•ک</span> Journal</a>
       {% endif %}
-      <a href="{{ url_for('abonnement.index') }}" class="{{ 'active' if bp == 'abonnement' }}"><span class="ico">⭐</span> Abonnement</a>
-      <a href="{{ url_for('auth.profil') }}" class="{{ 'active' if request.endpoint == 'auth.profil' }}"><span class="ico">⚙️</span> Profil</a>
-      <a href="{{ url_for('auth.logout') }}"><span class="ico">🚪</span> Déconnexion</a>
+      <a href="{{ url_for('abonnement.index') }}" class="{{ 'active' if bp == 'abonnement' }}"><span class="ico">â­گ</span> Abonnement</a>
+      <a href="{{ url_for('auth.profil') }}" class="{{ 'active' if request.endpoint == 'auth.profil' }}"><span class="ico">âڑ™ï¸ڈ</span> Profil</a>
+      <a href="{{ url_for('auth.logout') }}"><span class="ico">ًںڑھ</span> Dأ©connexion</a>
     </nav>
     <div class="user-card">
       <div class="avatar">{{ g.user.nom[:1]|upper }}</div>
-      <div class="info"><strong>{{ g.user.nom }}</strong><span>{{ g.user.ecole_nom }} · {{ g.user.plan|upper }}</span></div>
+      <div class="info"><strong>{{ g.user.nom }}</strong><span>{{ g.user.ecole_nom }} آ· {{ g.user.plan|upper }}</span></div>
     </div>
   </aside>
   <div class="main">
     <div class="topline">
-      <span class="muted" style="margin-right:auto;">Année scolaire {{ g.user.annee_scolaire }}</span>
-      <button class="icon-btn menu-btn" id="menu-btn" title="Menu">☰</button>
-      <button class="icon-btn" id="theme-toggle" title="Thème clair / sombre">🌙</button>
+      <span class="muted" style="margin-right:auto;">Annأ©e scolaire {{ g.user.annee_scolaire }}</span>
+      <button class="icon-btn menu-btn" id="menu-btn" title="Menu">âک°</button>
+      <button class="icon-btn" id="theme-toggle" title="Thأ¨me clair / sombre">ًںŒ™</button>
     </div>
     <main class="content">
 {% else %}
 <header class="topbar">
-  <a class="brand" href="{{ url_for('main.index') }}" style="text-decoration:none;"><span class="logo">🎓</span> SchoolPro</a>
+  <a class="brand" href="{{ url_for('main.index') }}" style="text-decoration:none;"><span class="logo">ًںژ“</span> SchoolPro</a>
   <nav>
-    <button class="icon-btn" id="theme-toggle" title="Thème">🌙</button>
+    <button class="icon-btn" id="theme-toggle" title="Thأ¨me">ًںŒ™</button>
     <a class="btn" href="{{ url_for('auth.login') }}">Connexion</a>
     <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Inscription</a>
   </nav>
@@ -67,7 +67,7 @@
 {% endif %}
   <div class="toasts">
     {% with msgs = get_flashed_messages(with_categories=true) %}
-      {% for cat, m in msgs %}<div class="toast {{ cat }}"><span>{{ '✅' if cat == 'success' else ('⚠️' if cat == 'error' else 'ℹ️') }}</span><span>{{ m }}</span><button class="x" type="button">✕</button></div>{% endfor %}
+      {% for cat, m in msgs %}<div class="toast {{ cat }}"><span>{{ 'âœ…' if cat == 'success' else ('âڑ ï¸ڈ' if cat == 'error' else 'â„¹ï¸ڈ') }}</span><span>{{ m }}</span><button class="x" type="button">âœ•</button></div>{% endfor %}
     {% endwith %}
   </div>
   {% block content %}{% endblock %}
