@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 {% from "_macros.html" import role_badge with context %}
-{% block title %}أ‰quipe آ· SchoolPro{% endblock %}
+{% block title %}Équipe · SchoolPro{% endblock %}
 {% block content %}
-<div class="page-head"><div><h2>أ‰quipe</h2><div class="sub">Donnez un accأ¨s أ  votre personnel, avec un rأ´le adaptأ©</div></div></div>
+<div class="page-head"><div><h2>Équipe</h2><div class="sub">Donnez un accès à votre personnel, avec un rôle adapté</div></div></div>
 <div class="card">
-  <h3>â‍• Ajouter un membre</h3>
+  <h3>➕ Ajouter un membre</h3>
   {% if g.user.plan == 'free' %}
-    <p class="muted">Plan Free: {{ MAX_EQUIPE_FREE }} utilisateur maximum. <a href="{{ url_for('abonnement.index') }}">Passez au Pro</a> pour inviter votre أ©quipe.</p>
+    <p class="muted">Plan Free: {{ MAX_EQUIPE_FREE }} utilisateur maximum. <a href="{{ url_for('abonnement.index') }}">Passez au Pro</a> pour inviter votre équipe.</p>
   {% endif %}
   <form method="post">{{ csrf_field() }}
     <div class="form-row">
       <div><label>Nom</label><input name="nom" required></div>
       <div><label>Email</label><input name="email" type="email" required></div>
       <div><label>Mot de passe</label><input name="password" type="password" minlength="6" required></div>
-      <div><label>Rأ´le</label><select name="role">
+      <div><label>Rôle</label><select name="role">
         <option value="enseignant">Enseignant (notes + absences)</option>
-        <option value="secretaire">Secrأ©taire (أ©lأ¨ves + paiements)</option>
+        <option value="secretaire">Secrétaire (élèves + paiements)</option>
         <option value="admin">Directeur / Admin (tout)</option></select></div>
     </div>
     <button class="btn btn-primary">Ajouter</button>
@@ -23,7 +23,7 @@
 </div>
 <div class="card flush table-wrap">
 <table>
-  <thead><tr><th>Nom</th><th>Email</th><th>Rأ´le</th><th>Depuis</th><th></th></tr></thead>
+  <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Depuis</th><th></th></tr></thead>
   <tbody>
   {% for m in membres %}
   <tr><td><strong>{{ m.nom }}</strong> {% if m.id == g.user.id %}<span class="badge">vous</span>{% endif %}</td>
@@ -36,5 +36,3 @@
 </table>
 </div>
 {% endblock %}
-
-

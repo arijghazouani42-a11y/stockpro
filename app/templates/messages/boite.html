@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head" style="margin-bottom:1.2rem;">
   <h1>Messagerie interne & Notifications</h1>
-  <p class="muted">Echanges sécurisés au sein de l'école (messages archivés et non modifiables)</p>
+  <p class="muted">Échanges sécurisés au sein de l'école (messages archivés et non modifiables)</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem;">
   <form method="post" action="{{ url_for('messages.envoyer') }}" class="card" style="padding:1.2rem;display:grid;gap:.8rem;align-content:start;">
@@ -44,7 +44,7 @@
       {% for m in envoyes %}
       <div style="border-top:1px solid var(--border,#ddd);padding:.8rem 0;margin-top:.6rem;">
         <strong>{{ m.sujet }}</strong>
-        <p class="muted" style="font-size:.85rem;">A : {{ m.dest_nom }} · {{ m.cree_le|dt }}</p>
+        <p class="muted" style="font-size:.85rem;">À : {{ m.dest_nom }} · {{ m.cree_le|dt }}</p>
         <p style="margin-top:.4rem;white-space:pre-line;">{{ m.contenu }}</p>
       </div>
       {% else %}<p class="muted">Aucun message envoyé.</p>{% endfor %}
@@ -52,5 +52,3 @@
   </div>
 </div>
 {% endblock %}
-
-

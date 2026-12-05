@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Connexion آ· SchoolPro{% endblock %}
+{% block title %}Connexion · SchoolPro{% endblock %}
 {% block content %}
 <div class="auth-wrap"><div class="card auth-box">
-  <h2>Bon retour ًں‘‹</h2>
-  <p class="sub">Connectez-vous pour gأ©rer votre أ©cole</p>
+  <h2>Bon retour 👋</h2>
+  <p class="sub">Connectez-vous pour gérer votre école</p>
   <form method="post">
     {{ csrf_field() }}
     <label>Email</label><input name="email" type="email" required autofocus>
@@ -13,5 +13,3 @@
   <p class="muted" style="text-align:center; margin-top:18px;">Pas de compte ? <a href="{{ url_for('auth.register') }}">Inscription</a></p>
 </div></div>
 {% endblock %}
-
-

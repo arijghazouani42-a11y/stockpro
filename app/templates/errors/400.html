@@ -1,12 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Requأھte invalide آ· SchoolPro{% endblock %}
+{% block title %}Requête invalide · SchoolPro{% endblock %}
 {% block content %}
 <div class="error-page">
   <div class="code">400</div>
-  <h2>Requأھte invalide</h2>
-  <p class="muted">La page a expirأ© ou la requأھte est invalide. Rechargez la page et rأ©essayez.</p>
-  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Retour أ  l'accueil</a>
+  <h2>Requête invalide</h2>
+  <p class="muted">La page a expiré ou la requête est invalide. Rechargez la page et réessayez.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Retour à l'accueil</a>
 </div>
 {% endblock %}
-
-

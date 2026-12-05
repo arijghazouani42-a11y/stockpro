@@ -31,7 +31,7 @@
         <th>Type</th>
         <th>Classe</th>
         <th>Matière</th>
-        <th>Titre / Echéance</th>
+        <th>Titre / Échéance</th>
         <th>Action</th>
       </tr>
     </thead>
@@ -42,7 +42,7 @@
         <td>
           {% if ev.date < today %}<span class="muted">Passé</span>
           {% elif ev.date == today %}<strong>Aujourd'hui</strong>
-          {% else %}<span>A venir</span>{% endif %}
+          {% else %}<span>À venir</span>{% endif %}
         </td>
         <td><span class="badge">{{ ev.badge }}</span></td>
         <td>{{ ev.classe }}</td>
@@ -69,5 +69,3 @@
 </div>
 {% endif %}
 {% endblock %}
-
-

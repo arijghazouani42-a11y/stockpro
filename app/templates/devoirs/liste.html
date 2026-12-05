@@ -37,7 +37,7 @@
         <span class="badge">{{ d.matiere_nom }}</span>
         <strong style="font-size:1.1rem;margin-left:.4rem;">{{ d.titre }}</strong>
         <p class="muted" style="margin:.3rem 0;">Date limite : <strong>{{ d.date_limite|datefr }}</strong>
-          {% if d.date_limite < today %}(Echéance passée){% elif d.date_limite == today %}(Aujourd'hui !){% endif %}
+          {% if d.date_limite < today %}(Échéance passée){% elif d.date_limite == today %}(Aujourd'hui !){% endif %}
           {% if d.auteur_nom %} · Par {{ d.auteur_nom }}{% endif %}
         </p>
       </div>
@@ -67,6 +67,4 @@
 </div>
 {% endif %}
 {% endblock %}
-
-
 

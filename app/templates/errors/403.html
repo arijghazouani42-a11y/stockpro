@@ -1,12 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Accأ¨s refusأ© آ· SchoolPro{% endblock %}
+{% block title %}Accès refusé · SchoolPro{% endblock %}
 {% block content %}
 <div class="error-page">
   <div class="code">403</div>
-  <h2>Accأ¨s refusأ©</h2>
-  <p class="muted">Votre rأ´le ne permet pas d'accأ©der أ  cette page.</p>
-  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Retour أ  l'accueil</a>
+  <h2>Accès refusé</h2>
+  <p class="muted">Votre rôle ne permet pas d'accéder à cette page.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Retour à l'accueil</a>
 </div>
 {% endblock %}
-
-
