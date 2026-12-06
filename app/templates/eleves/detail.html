@@ -38,7 +38,7 @@
 <div class="grid grid-2">
   <div class="card flush table-wrap"><h3 style="padding:14px 12px 0;">📝 Dernières notes</h3>
     <table><tbody>
-    {% for n in notes %}<tr><td>{{ n.matiere_nom }} <span class="muted">{{ n.titre }} · T{{ n.trimestre }}</span></td><td class="num"><strong>{{ n.valeur|round(2) }}</strong> / {{ '%g'|format(n.bareme) }}</td></tr>
+    {% for n in notes %}<tr><td>{{ n.matiere_nom }} <span class="muted">{{ n.titre }} · T{{ n.trimestre }}</span></td><td class="num"><strong>{{ n.valeur|default(0, true)|round(2) }}</strong> / {{ '%g'|format(n.bareme) }}</td></tr>
     {% else %}<tr><td class="empty">Aucune note.</td></tr>{% endfor %}</tbody></table></div>
   <div class="card flush table-wrap"><h3 style="padding:14px 12px 0;">🕒 Dernières absences</h3>
     <table><tbody>

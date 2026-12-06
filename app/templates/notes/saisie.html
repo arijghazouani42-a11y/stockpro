@@ -9,9 +9,9 @@
   </div>
 </div>
 <div class="grid grid-4" style="margin-bottom:20px;">
-  <div class="card stat"><div><div class="label">Moyenne</div><div class="value">{{ stats.moyenne|round(2) }}</div></div></div>
-  <div class="card stat"><div><div class="label">Meilleure note</div><div class="value">{{ stats.maxi|round(2) }}</div></div></div>
-  <div class="card stat"><div><div class="label">Plus basse</div><div class="value">{{ stats.mini|round(2) }}</div></div></div>
+  <div class="card stat"><div><div class="label">Moyenne</div><div class="value">{{ stats.moyenne|default(0, true)|round(2) }}</div></div></div>
+  <div class="card stat"><div><div class="label">Meilleure note</div><div class="value">{{ stats.maxi|default(0, true)|round(2) }}</div></div></div>
+  <div class="card stat"><div><div class="label">Plus basse</div><div class="value">{{ stats.mini|default(0, true)|round(2) }}</div></div></div>
   <div class="card stat"><div><div class="label">Réussite (≥ moitié)</div><div class="value">{% if stats.reussite is not none %}{{ '%.0f'|format(stats.reussite) }} %{% else %}-{% endif %}</div><div class="sub">{{ stats.n }} / {{ eleves|length }} notes saisies</div></div></div>
 </div>
 <form method="post">{{ csrf_field() }}
